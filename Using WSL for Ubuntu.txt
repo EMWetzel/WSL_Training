@@ -1,0 +1,70 @@
+Using WSL for Ubuntu
+
+
+### Launch a Ubuntu Terminal
+Open a PowerShell
+Type "wsl"
+
+
+### Make a new Ubuntu Directory
+mkdir -p ~/<file_name>
+
+
+### VS Code while in the Ubuntu Shell:
+Open VS Code
+Hit F1
+"remote-wsl"
+"Connect to WSL"
+
+It should bring up the terminal in VS code once connected and you should be able to "Open Folder" with any directory made in the Ubuntu Shell
+
+
+### Create the .py file
+File - New File - <name>.py
+Write the script and save
+
+
+### Create the dockerfile
+In VS Code, File - New File - Dockerfile
+Write out the Dockerfile or paste in the Dockerfile if someone has already built it
+
+
+### A simple dockerfile and explanation
+FROM python:3.11-slim 			#the python we want to use
+WORKDIR /app 				#creating the name of the directory inside the container, this can be anything
+COPY <file_name>.py . 	   		#copying the script inside of the working directory
+CMD ["python", "<file_name>.py"] 	#this is what should run when the container is started. At least use "python" but don't have to run .py
+
+
+### Access the terminal in VS Code
+Open the terminal in VS Code
+cd to your directory
+"ls" to see the files in the directory, verify they are there
+
+
+### Build the Docker Image
+docker build -t <image_name:V1> .	#-t is tag; the ":V1" is still part of the name (this could be anything); "." is the open directory
+
+If we decide to build another iteration of this image, consider:
+docker build -t <image_name:V2> .
+
+
+### Running an interactive container
+docker run --rm -it --gpus all <file_name:V1> bash	#rm removes container upon exit, it = interactive, gpus all gives you gpu access
+
+
+### Run the script
+python3 <name>.py
+
+
+### When complete, type:
+exit
+
+
+### To run another image, same call
+docker run --rm -it --gpus all <name:tag> bash
+
+
+### To exit out of WSL in VS Code
+File - Close Remote Connection
+
